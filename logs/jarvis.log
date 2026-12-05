@@ -1,0 +1,721 @@
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/api/monitoring/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 401 Unauthorized"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/api/monitoring/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 401 Unauthorized"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 401 Unauthorized"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/api/monitoring/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+ERROR:asyncio:Task was destroyed but it is pending!
+task: <Task pending name='Task-10' coro=<<async_generator_athrow without __name__>()>>
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+ERROR:asyncio:Task was destroyed but it is pending!
+task: <Task pending name='Task-14' coro=<<async_generator_athrow without __name__>()>>
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://localhost:20128//api/monitoring/health "HTTP/1.1 308 Permanent Redirect"
+INFO:httpx:HTTP Request: GET http://localhost:20128//v1/models "HTTP/1.1 308 Permanent Redirect"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/api/monitoring/health "HTTP/1.1 404 Not Found"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/api/monitoring/health "HTTP/1.1 404 Not Found"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/api/monitoring/health "HTTP/1.1 404 Not Found"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/api/monitoring/health "HTTP/1.1 404 Not Found"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/api/monitoring/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+ERROR:asyncio:Task was destroyed but it is pending!
+task: <Task pending name='Task-55' coro=<<async_generator_athrow without __name__>()>>
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/api/monitoring/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+ERROR:asyncio:Task was destroyed but it is pending!
+task: <Task pending name='Task-7' coro=<<async_generator_athrow without __name__>()>>
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+ERROR:asyncio:Task was destroyed but it is pending!
+task: <Task pending name='Task-10' coro=<<async_generator_athrow without __name__>()>>
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/api/monitoring/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+ERROR:asyncio:Task was destroyed but it is pending!
+task: <Task pending name='Task-5' coro=<<async_generator_athrow without __name__>()>>
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/api/monitoring/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+ERROR:asyncio:Task was destroyed but it is pending!
+task: <Task pending name='Task-5' coro=<<async_generator_athrow without __name__>()>>
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+ERROR:asyncio:Task was destroyed but it is pending!
+task: <Task pending name='Task-8' coro=<<async_generator_athrow without __name__>()>>
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/api/monitoring/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+ERROR:asyncio:Task was destroyed but it is pending!
+task: <Task pending name='Task-5' coro=<<async_generator_athrow without __name__>()>>
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/api/monitoring/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/api/monitoring/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/api/monitoring/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/api/monitoring/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/api/monitoring/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/api/monitoring/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/api/monitoring/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/api/monitoring/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/api/monitoring/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/api/monitoring/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/api/monitoring/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/api/monitoring/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/api/monitoring/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/api/monitoring/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/api/monitoring/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/api/monitoring/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+ERROR:asyncio:Task was destroyed but it is pending!
+task: <Task pending name='Task-6' coro=<PipeTransport.run() running at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\transport.py:166> wait_for=<Future pending cb=[Task.task_wakeup()]> cb=[PlaywrightClient._run.<locals>.on_close() at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\out_of_process.py:68]>
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/api/monitoring/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/api/monitoring/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+ERROR:asyncio:Task was destroyed but it is pending!
+task: <Task pending name='Task-6' coro=<PipeTransport.run() running at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\transport.py:166> wait_for=<Future pending cb=[Task.task_wakeup()]> cb=[PlaywrightClient._run.<locals>.on_close() at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\out_of_process.py:68]>
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+ERROR:asyncio:Task was destroyed but it is pending!
+task: <Task pending name='Task-6' coro=<PipeTransport.run() running at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\transport.py:166> wait_for=<Future pending cb=[Task.task_wakeup()]> cb=[PlaywrightClient._run.<locals>.on_close() at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\out_of_process.py:68]>
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/api/monitoring/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/api/monitoring/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+ERROR:jarvis.omniroute:health check failed: All connection attempts failed
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/api/monitoring/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/api/monitoring/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+ERROR:asyncio:Task was destroyed but it is pending!
+task: <Task pending name='Task-6' coro=<PipeTransport.run() running at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\transport.py:166> wait_for=<Future pending cb=[Task.task_wakeup()]> cb=[PlaywrightClient._run.<locals>.on_close() at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\out_of_process.py:68]>
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/api/monitoring/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/api/monitoring/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/api/monitoring/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/api/monitoring/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+ERROR:asyncio:Task was destroyed but it is pending!
+task: <Task pending name='Task-7' coro=<PipeTransport.run() running at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\transport.py:166> wait_for=<Future pending cb=[Task.task_wakeup()]> cb=[PlaywrightClient._run.<locals>.on_close() at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\out_of_process.py:68]>
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=514 tool_calls=0
+INFO:jarvis:final_content_len=514
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=330 tool_calls=0
+INFO:jarvis:final_content_len=330
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=446 tool_calls=0
+INFO:jarvis:final_content_len=446
+ERROR:asyncio:Task was destroyed but it is pending!
+task: <Task pending name='Task-6' coro=<PipeTransport.run() running at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\transport.py:166> wait_for=<Future pending cb=[Task.task_wakeup()]> cb=[PlaywrightClient._run.<locals>.on_close() at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\out_of_process.py:68]>
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/api/monitoring/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=32 tool_calls=0
+INFO:jarvis:final_content_len=32
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:jarvis:final_content_len=37
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=72 tool_calls=0
+INFO:jarvis:final_content_len=72
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=1734 tool_calls=0
+INFO:jarvis:final_content_len=1734
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/api/monitoring/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=504 tool_calls=0
+INFO:jarvis:final_content_len=504
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/api/monitoring/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=0
+INFO:jarvis:final_content_len=37
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=0
+INFO:jarvis:final_content_len=37
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=528 tool_calls=0
+INFO:jarvis:final_content_len=528
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/api/monitoring/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:jarvis:final_content_len=37
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=603 tool_calls=0
+INFO:jarvis:final_content_len=603
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/api/monitoring/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+ERROR:asyncio:Task was destroyed but it is pending!
+task: <Task pending name='Task-6' coro=<PipeTransport.run() running at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\transport.py:166> wait_for=<Future pending cb=[Task.task_wakeup()]> cb=[PlaywrightClient._run.<locals>.on_close() at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\out_of_process.py:68]>
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=244 tool_calls=0
+INFO:jarvis:final_content_len=244
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=0
+INFO:jarvis:final_content_len=37
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/api/monitoring/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+ERROR:asyncio:Task was destroyed but it is pending!
+task: <Task pending name='Task-11' coro=<PipeTransport.run() running at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\transport.py:166> wait_for=<Future pending cb=[Task.task_wakeup()]> cb=[PlaywrightClient._run.<locals>.on_close() at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\out_of_process.py:68]>
+ERROR:asyncio:Task was destroyed but it is pending!
+task: <Task pending name='Task-6' coro=<PipeTransport.run() running at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\transport.py:166> wait_for=<Future pending cb=[Task.task_wakeup()]> cb=[PlaywrightClient._run.<locals>.on_close() at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\out_of_process.py:68]>
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=436 tool_calls=0
+INFO:jarvis:final_content_len=436
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=453 tool_calls=0
+INFO:jarvis:final_content_len=453
+ERROR:asyncio:Task was destroyed but it is pending!
+task: <Task pending name='Task-6' coro=<PipeTransport.run() running at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\transport.py:166> wait_for=<Future pending cb=[Task.task_wakeup()]> cb=[PlaywrightClient._run.<locals>.on_close() at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\out_of_process.py:68]>
+ERROR:asyncio:Task was destroyed but it is pending!
+task: <Task pending name='Task-11' coro=<PipeTransport.run() running at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\transport.py:166> wait_for=<Future pending cb=[Task.task_wakeup()]> cb=[PlaywrightClient._run.<locals>.on_close() at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\out_of_process.py:68]>
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/api/monitoring/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=342 tool_calls=0
+INFO:jarvis:final_content_len=342
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=1663 tool_calls=0
+INFO:jarvis:final_content_len=1663
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=810 tool_calls=0
+INFO:jarvis:final_content_len=810
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/api/monitoring/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+ERROR:asyncio:Task was destroyed but it is pending!
+task: <Task pending name='Task-6' coro=<PipeTransport.run() running at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\transport.py:166> wait_for=<Future pending cb=[Task.task_wakeup()]> cb=[PlaywrightClient._run.<locals>.on_close() at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\out_of_process.py:68]>
+ERROR:asyncio:Task was destroyed but it is pending!
+task: <Task pending name='Task-11' coro=<PipeTransport.run() running at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\transport.py:166> wait_for=<Future pending cb=[Task.task_wakeup()]> cb=[PlaywrightClient._run.<locals>.on_close() at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\out_of_process.py:68]>
+ERROR:asyncio:Task was destroyed but it is pending!
+task: <Task pending name='Task-16' coro=<PipeTransport.run() running at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\transport.py:166> wait_for=<Future pending cb=[Task.task_wakeup()]> cb=[PlaywrightClient._run.<locals>.on_close() at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\out_of_process.py:68]>
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=890 tool_calls=0
+INFO:jarvis:final_content_len=890
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+ERROR:asyncio:Task was destroyed but it is pending!
+task: <Task pending name='Task-13' coro=<PipeTransport.run() running at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\transport.py:166> wait_for=<Future pending cb=[Task.task_wakeup()]> cb=[PlaywrightClient._run.<locals>.on_close() at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\out_of_process.py:68]>
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=1041 tool_calls=0
+INFO:jarvis:final_content_len=1041
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=2349 tool_calls=0
+INFO:jarvis:final_content_len=2349
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+ERROR:asyncio:Task was destroyed but it is pending!
+task: <Task pending name='Task-25' coro=<PipeTransport.run() running at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\transport.py:166> wait_for=<Future pending cb=[Task.task_wakeup()]> cb=[PlaywrightClient._run.<locals>.on_close() at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\out_of_process.py:68]>
+ERROR:asyncio:Task was destroyed but it is pending!
+task: <Task pending name='Task-30' coro=<PipeTransport.run() running at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\transport.py:166> wait_for=<Future pending cb=[Task.task_wakeup()]> cb=[PlaywrightClient._run.<locals>.on_close() at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\out_of_process.py:68]>
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=602 tool_calls=0
+INFO:jarvis:final_content_len=602
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=0
+INFO:jarvis:final_content_len=37
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=0
+INFO:jarvis:final_content_len=37
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=1040 tool_calls=0
+INFO:jarvis:final_content_len=1040
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/api/monitoring/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+ERROR:asyncio:Task was destroyed but it is pending!
+task: <Task pending name='Task-35' coro=<PipeTransport.run() running at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\transport.py:166> wait_for=<Future pending cb=[Task.task_wakeup()]> cb=[PlaywrightClient._run.<locals>.on_close() at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\out_of_process.py:68]>
+ERROR:asyncio:Task was destroyed but it is pending!
+task: <Task pending name='Task-40' coro=<PipeTransport.run() running at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\transport.py:166> wait_for=<Future pending cb=[Task.task_wakeup()]> cb=[PlaywrightClient._run.<locals>.on_close() at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\out_of_process.py:68]>
+ERROR:asyncio:Task was destroyed but it is pending!
+task: <Task pending name='Task-52' coro=<PipeTransport.run() running at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\transport.py:166> wait_for=<Future pending cb=[Task.task_wakeup()]> cb=[PlaywrightClient._run.<locals>.on_close() at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\out_of_process.py:68]>
+ERROR:asyncio:Task was destroyed but it is pending!
+task: <Task pending name='Task-57' coro=<PipeTransport.run() running at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\transport.py:166> wait_for=<Future pending cb=[Task.task_wakeup()]> cb=[PlaywrightClient._run.<locals>.on_close() at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\out_of_process.py:68]>
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=194 tool_calls=0
+INFO:jarvis:final_content_len=194
+ERROR:asyncio:Task was destroyed but it is pending!
+task: <Task pending name='Task-6' coro=<PipeTransport.run() running at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\transport.py:166> wait_for=<Future pending cb=[Task.task_wakeup()]> cb=[PlaywrightClient._run.<locals>.on_close() at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\out_of_process.py:68]>
+ERROR:jarvis.omniroute:health check failed: All connection attempts failed
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/api/monitoring/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=797 tool_calls=0
+INFO:jarvis:final_content_len=797
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=2842 tool_calls=0
+INFO:jarvis:final_content_len=2842
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/api/monitoring/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:20128/v1/models "HTTP/1.1 200 OK"
+ERROR:asyncio:Task was destroyed but it is pending!
+task: <Task pending name='Task-18' coro=<PipeTransport.run() running at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\transport.py:166> wait_for=<Future pending cb=[Task.task_wakeup()]> cb=[PlaywrightClient._run.<locals>.on_close() at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\out_of_process.py:68]>
+ERROR:asyncio:Task was destroyed but it is pending!
+task: <Task pending name='Task-6' coro=<PipeTransport.run() running at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\transport.py:166> wait_for=<Future pending cb=[Task.task_wakeup()]> cb=[PlaywrightClient._run.<locals>.on_close() at E:\anti-cODES\JARVIS\.venv\Lib\site-packages\playwright\_impl\out_of_process.py:68]>
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=930 tool_calls=0
+INFO:jarvis:final_content_len=930
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=0 tool_calls=1
+INFO:httpx:HTTP Request: POST http://127.0.0.1:20128/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:jarvis:chat_complete content_len=688 tool_calls=0

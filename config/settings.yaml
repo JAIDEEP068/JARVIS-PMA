@@ -1,0 +1,9 @@
+app:
+  version: 0.1.0
+omniroute:
+  base_url: http://127.0.0.1:20128
+  connection_timeout: 10
+  request_timeout: 99
+  streaming: true
+ui:
+  theme: dark
