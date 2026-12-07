@@ -21,7 +21,7 @@ class ConnectionService:
 
 
 class ChatService:
-    def __init__(self, provider, repo=None, pc_enabled=False, confirm_callback=None):
+    def __init__(self, provider, repo=None, pc_enabled=False, confirm_callback=None, mcp=None):
         self.provider = provider
         self.repo = repo
         self.messages = []
@@ -32,7 +32,7 @@ class ChatService:
         self.browser_manager = BrowserManager()
         register_browser_tools(self.registry, self.registry.permission_manager, self.browser_manager)
         self.confirm_callback = confirm_callback
-        self.mcp = MCPManager()
+        self.mcp = mcp if mcp is not None else MCPManager()
         self.mcp_ready = False
         self.max_tool_calls = 10
 

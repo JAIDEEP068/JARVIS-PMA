@@ -59,7 +59,9 @@ class MainWindow(QMainWindow):
             connection_timeout=config.get("omniroute", "connection_timeout", default=10),
             request_timeout=config.get("omniroute", "request_timeout", default=120),
         )
-        self.chat_service = ChatService(self.provider)
+        from mcp_manager import MCPManager
+        self.mcp_manager = MCPManager()
+        self.chat_service = ChatService(self.provider, mcp=self.mcp_manager)
         self.db = Database("data/jarvis.db")
         self.repo = ConversationRepository(self.db)
         self.chat_service.repo = self.repo
@@ -208,7 +210,7 @@ class MainWindow(QMainWindow):
         self.stop_btn.hide()
 
     def open_settings(self):
-        dlg = SettingsDialog(self.config, self.cred)
+        dlg = SettingsDialog(self.config, self.cred, mcp_manager=self.mcp_manager, chat_service=self.chat_service)
         if dlg.exec():
             self.provider.base_url = self.config.get("omniroute", "base_url", default=self.provider.base_url)
             self.provider.api_key = self.cred.get_api_key()
