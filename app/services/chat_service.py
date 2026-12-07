@@ -1,9 +1,9 @@
-import logging, json
+import logging, json, asyncio
 logger = logging.getLogger("jarvis")
 from browser.browser_tools import register_browser_tools
 from browser.browser_manager import BrowserManager
 from pc_control.controller import build_registry
-from pc_control.tool_registry import PermissionLevel
+from mcp_manager import MCPManager
 
 logger = logging.getLogger("jarvis")
 
@@ -32,6 +32,8 @@ class ChatService:
         self.browser_manager = BrowserManager()
         register_browser_tools(self.registry, self.registry.permission_manager, self.browser_manager)
         self.confirm_callback = confirm_callback
+        self.mcp = MCPManager()
+        self.mcp_ready = False
         self.max_tool_calls = 10
 
     def new_conversation(self):
@@ -47,7 +49,30 @@ class ChatService:
             return False
         return True
 
+    async def ensure_mcp(self):
+        if self.mcp_ready:
+            return
+        self.mcp_ready = True
+        for name, cfg in list(self.mcp.servers.items()):
+            if cfg.enabled:
+                try:
+                    res = await self.mcp.connect(name)
+                    # register tools
+                    session = self.mcp.sessions[name]
+                    tools = await session.list_tools()
+                    for t in tools.tools:
+                        ns = f"mcp_{name}_{t.name}"
+                        async def make_func(sname, tname):
+                            async def fn(args):
+                                return await self.mcp.call_tool(sname, tname, args)
+                            return fn
+                        from pc_control.tool_registry import Tool, PermissionLevel
+                        self.registry.register(Tool(ns, t.description or t.name, t.input_schema, PermissionLevel.READ_ONLY, await make_func(name, t.name)))
+                except Exception as e:
+                    import logging
+                    logging.getLogger("jarvis").error("mcp connect failed %s: %s", name, e)
     async def send(self, text, model, stream=False, on_chunk=None):
+        await self.ensure_mcp()
         self.messages.append({"role": "user", "content": text})
         tools = self.registry.list_schemas()
         tool_calls_count = 0
