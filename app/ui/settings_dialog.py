@@ -69,7 +69,6 @@ class SettingsDialog(QDialog):
         layout.addWidget(QLabel("MCP Servers"))
         self.server_list = QListWidget()
         layout.addWidget(self.server_list)
-        self.refresh_servers()
 
         btns = QHBoxLayout()
         self.add_btn = QPushButton("Add Server"); self.add_btn.clicked.connect(self.add_server)
@@ -83,6 +82,7 @@ class SettingsDialog(QDialog):
         self.tools_view = QTextEdit(); self.tools_view.setReadOnly(True)
         layout.addWidget(QLabel("Discovered Tools"))
         layout.addWidget(self.tools_view)
+        self.refresh_servers()
 
         save = QPushButton("Save"); save.clicked.connect(self.save)
         layout.addWidget(save)
