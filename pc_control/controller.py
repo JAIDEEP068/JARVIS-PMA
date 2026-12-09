@@ -16,7 +16,11 @@ def build_registry(permission_manager=None):
     async def _launch_app(args):
         return await app_manager.launch_app(args.get("name", ""), timeout=args.get("timeout", 10))
 
+    async def _close_app(args):
+        return app_manager.close_app(args.get("name", ""), force=args.get("force", False))
+
     reg.register(Tool("launch_app", "Launch an application", {"type": "object", "properties": {"name": {"type": "string"}, "timeout": {"type": "integer"}}, "required": ["name"]}, PermissionLevel.LOW_RISK, _launch_app))
+    reg.register(Tool("close_app", "Close a running application", {"type": "object", "properties": {"name": {"type": "string"}, "force": {"type": "boolean"}}, "required": ["name"]}, PermissionLevel.LOW_RISK, _close_app))
     reg.register(Tool("list_windows", "List visible windows", {"type": "object", "properties": {}}, PermissionLevel.READ_ONLY, lambda a: window_manager.list_windows()))
     reg.register(Tool("get_date_time", "Get current date and time", {"type": "object", "properties": {}}, PermissionLevel.READ_ONLY, lambda a: {"now": __import__("datetime").datetime.now().isoformat()}))
     return reg
