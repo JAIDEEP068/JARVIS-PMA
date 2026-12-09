@@ -248,4 +248,6 @@ class MainWindow(QMainWindow):
 
     def closeEvent(self, event):
         self.db.close()
+        if hasattr(self, 'mcp_manager') and self.mcp_manager:
+            self.mcp_manager.stop_loop()
         super().closeEvent(event)

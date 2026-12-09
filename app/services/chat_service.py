@@ -51,13 +51,12 @@ class ChatService:
 
     async def ensure_mcp(self):
         for name, cfg in list(self.mcp.servers.items()):
-            if cfg.enabled and name not in self.mcp.sessions:
+            if cfg.enabled and not self.mcp.is_connected(name):
                 try:
                     res = await self.mcp.connect(name)
                     # register tools
-                    session = self.mcp.sessions[name]
-                    tools = await session.list_tools()
-                    for t in tools.tools:
+                    tools = await self.mcp.list_tools(name)
+                    for t in tools:
                         ns = f"mcp_{name}_{t.name}"
                         async def make_func(sname, tname):
                             async def fn(args):

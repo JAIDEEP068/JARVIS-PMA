@@ -92,7 +92,7 @@ class SettingsDialog(QDialog):
         if not self.mcp:
             return
         for name, cfg in self.mcp.servers.items():
-            status = "connected" if name in self.mcp.sessions else "disconnected"
+            status = "connected" if self.mcp.is_connected(name) else "disconnected"
             item = QListWidgetItem(f"{name} ({status})")
             item.setData(Qt.UserRole, name)
             self.server_list.addItem(item)
@@ -134,8 +134,12 @@ class SettingsDialog(QDialog):
         name = self.selected_server()
         if not name or not self.mcp:
             return
-        if name in self.mcp.sessions:
-            asyncio.ensure_future(self.mcp.disconnect(name))
+        if self.mcp.is_connected(name):
+            try:
+                future = asyncio.run_coroutine_threadsafe(self.mcp.disconnect(name), self.mcp.loop)
+                future.result(timeout=20)
+            except Exception as e:
+                QMessageBox.warning(self, "MCP", f"Disconnect error: {e}")
         if name in self.mcp.servers:
             del self.mcp.servers[name]
         self.mcp.save()
@@ -145,22 +149,23 @@ class SettingsDialog(QDialog):
         name = self.selected_server()
         if not name or not self.mcp:
             return
-        async def _c():
-            try:
-                await self.mcp.connect(name)
-            except Exception as e:
-                QMessageBox.warning(self, "MCP", f"Connect error: {e}")
-            self.refresh_servers()
-        asyncio.ensure_future(_c())
+        try:
+            future = asyncio.run_coroutine_threadsafe(self.mcp.connect(name), self.mcp.loop)
+            future.result(timeout=20)
+        except Exception as e:
+            QMessageBox.warning(self, "MCP", f"Connect error: {e}")
+        self.refresh_servers()
 
     def disconnect_server(self):
         name = self.selected_server()
         if not name or not self.mcp:
             return
-        async def _d():
-            await self.mcp.disconnect(name)
-            self.refresh_servers()
-        asyncio.ensure_future(_d())
+        try:
+            future = asyncio.run_coroutine_threadsafe(self.mcp.disconnect(name), self.mcp.loop)
+            future.result(timeout=20)
+        except Exception as e:
+            QMessageBox.warning(self, "MCP", f"Disconnect error: {e}")
+        self.refresh_servers()
 
     def save(self):
         self.config.set("omniroute", "base_url", value=self.url.text())
