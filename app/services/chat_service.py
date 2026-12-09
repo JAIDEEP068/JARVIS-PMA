@@ -50,11 +50,8 @@ class ChatService:
         return True
 
     async def ensure_mcp(self):
-        if self.mcp_ready:
-            return
-        self.mcp_ready = True
         for name, cfg in list(self.mcp.servers.items()):
-            if cfg.enabled:
+            if cfg.enabled and name not in self.mcp.sessions:
                 try:
                     res = await self.mcp.connect(name)
                     # register tools
@@ -71,6 +68,7 @@ class ChatService:
                 except Exception as e:
                     import logging
                     logging.getLogger("jarvis").error("mcp connect failed %s: %s", name, e)
+        self.mcp_ready = True
     async def send(self, text, model, stream=False, on_chunk=None):
         await self.ensure_mcp()
         self.messages.append({"role": "user", "content": text})
