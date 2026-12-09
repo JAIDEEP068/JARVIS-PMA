@@ -13,7 +13,10 @@ def build_registry(permission_manager=None):
     reg.register(Tool("read_text", "Read a text file", {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]}, PermissionLevel.READ_ONLY, lambda a: filesystem.read_text(a["path"])))
     reg.register(Tool("make_dir", "Create a directory", {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]}, PermissionLevel.LOW_RISK, lambda a: filesystem.make_dir(a["path"])))
     reg.register(Tool("run_powershell", "Run a PowerShell command", {"type": "object", "properties": {"command": {"type": "string"}}, "required": ["command"]}, PermissionLevel.LOW_RISK, lambda a: terminal.run_powershell(a["command"])))
-    reg.register(Tool("launch_app", "Launch an application", {"type": "object", "properties": {"name": {"type": "string"}}, "required": ["name"]}, PermissionLevel.LOW_RISK, lambda a: app_manager.launch_app(a["name"])))
+    async def _launch_app(args):
+        return await app_manager.launch_app(args.get("name", ""), timeout=args.get("timeout", 10))
+
+    reg.register(Tool("launch_app", "Launch an application", {"type": "object", "properties": {"name": {"type": "string"}, "timeout": {"type": "integer"}}, "required": ["name"]}, PermissionLevel.LOW_RISK, _launch_app))
     reg.register(Tool("list_windows", "List visible windows", {"type": "object", "properties": {}}, PermissionLevel.READ_ONLY, lambda a: window_manager.list_windows()))
     reg.register(Tool("get_date_time", "Get current date and time", {"type": "object", "properties": {}}, PermissionLevel.READ_ONLY, lambda a: {"now": __import__("datetime").datetime.now().isoformat()}))
     return reg
