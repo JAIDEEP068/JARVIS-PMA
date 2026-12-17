@@ -1,5 +1,10 @@
 from .tool_registry import ToolRegistry, Tool, PermissionLevel
 from . import system_info, filesystem, terminal, app_manager, window_manager, desktop_automation
+from integrations.matlab.service import register_matlab_tools
+from integrations.blender.service import register_blender_tools
+from integrations.antigravity.service import register_antigravity_tools
+from integrations.vscode.service import register_vscode_tools
+from integrations.claude_code.service import register_claude_code_tools
 
 
 def build_registry(permission_manager=None):
@@ -26,5 +31,12 @@ def build_registry(permission_manager=None):
     
     # Register desktop automation tools
     desktop_automation.register_desktop_tools(reg, reg.permission_manager)
-    
+
+    # Register integration tools
+    register_matlab_tools(reg, reg.permission_manager)
+    register_blender_tools(reg, reg.permission_manager)
+    register_antigravity_tools(reg, reg.permission_manager)
+    register_vscode_tools(reg, reg.permission_manager)
+    register_claude_code_tools(reg, reg.permission_manager)
+
     return reg

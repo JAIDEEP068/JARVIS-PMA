@@ -1,1 +1,13 @@
-{"servers":[{"name":"test","command":".venv/Scripts/python.exe","args":["mcp_test_server.py"],"env":{},"enabled":true}]}
+{
+  "servers": [
+    {
+      "name": "test",
+      "command": ".venv/Scripts/python.exe",
+      "args": [
+        "mcp_test_server.py"
+      ],
+      "env": {},
+      "enabled": true
+    }
+  ]
+}

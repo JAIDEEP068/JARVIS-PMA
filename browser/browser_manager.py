@@ -44,10 +44,12 @@ class BrowserManager:
         self.context = None
         return {"success": True}
 
-    async     def _challenge(self, url, title, text):
+    async def _challenge(self, url, title, text):
         blob = f"{url} {title} {text}".lower()
         keys = ["captcha", "sorry", "unusual traffic", "verify you are human", "access denied", "bot verification", "challenge"]
         return any(k in blob for k in keys)
+
+    async def status(self):
         if not self.browser or not self.page:
             return {"running": False, "url": None, "title": None}
         try:
@@ -79,8 +81,6 @@ class BrowserManager:
                 return {"success": False, "error": "Human verification required", "url": self.page.url, "title": title, "challenge": True}
             return {"success": True, "url": self.page.url, "title": title}
         except Exception as e:
-            await self.close()
-            return {"success": False, "error": str(e)}
             await self.close()
             return {"success": False, "error": str(e)}
 
