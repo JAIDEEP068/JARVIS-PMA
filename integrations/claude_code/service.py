@@ -27,7 +27,7 @@ class ClaudeCodeService:
 
     def _detect_claude_code(self) -> str:
         """Detect Claude Code installation."""
-        # Check PATH
+        # Check PATH for 'claude' command
         try:
             r = subprocess.run(['claude', '--version'], capture_output=True, text=True, timeout=5)
             if r.returncode == 0:
@@ -36,8 +36,31 @@ class ClaudeCodeService:
         except Exception:
             pass
 
-        # Check common locations
+        # Check common npm global installation locations
+        npm_prefix = os.environ.get('NPM_CONFIG_PREFIX') or os.environ.get('APPDATA')
+        if npm_prefix:
+            possible_claude = os.path.join(npm_prefix, 'npm', 'claude.cmd')
+            if os.path.exists(possible_claude):
+                logger.info(f"Detected Claude Code: {possible_claude}")
+                return possible_claude
+
+        # Check common Windows locations
         common_paths = [
+            # User npm global
+            os.path.expandvars(r"%APPDATA%\npm\claude.cmd"),
+            os.path.expandvars(r"%APPDATA%\npm\claude.exe"),
+            # User local npm
+            os.path.expandvars(r"%LOCALAPPDATA%\npm\claude.cmd"),
+            os.path.expandvars(r"%LOCALAPPDATA%\npm\claude.exe"),
+            # Custom npm prefix
+            os.path.expandvars(r"%NPM_CONFIG_PREFIX%\claude.cmd"),
+            os.path.expandvars(r"%NPM_CONFIG_PREFIX%\claude.exe"),
+            # Program Files
+            r"C:\Program Files\nodejs\claude.cmd",
+            r"C:\Program Files\nodejs\claude.exe",
+            r"C:\Program Files (x86)\nodejs\claude.cmd",
+            r"C:\Program Files (x86)\nodejs\claude.exe",
+            # Custom locations
             os.path.expandvars(r"%LOCALAPPDATA%\Programs\Claude Code\claude.exe"),
             os.path.expandvars(r"%APPDATA%\Claude Code\claude.exe"),
             r"C:\Program Files\Claude Code\claude.exe",
@@ -86,7 +109,7 @@ class ClaudeCodeService:
             if working_dir:
                 args.extend(['--working-dir', working_dir])
 
-            t = timeout or 120
+            t = timeout or self.config.default_timeout
             r = subprocess.run(
                 args,
                 capture_output=True, text=True, timeout=t,
@@ -134,22 +157,14 @@ def register_claude_code_tools(registry, permission_manager):
         if not prompt:
             return {"success": False, "error": "Prompt required"}
 
-        return service.execute_task(prompt, working_dir or None, args.get("timeout", 120))
-
-    async def _detect_args(args):
-        return await _detect(args)
-
-    async def _execute_args(args):
-        return await _execute(args)
-
-    from pc_control.tool_registry import Tool, PermissionLevel
+        return service.execute_task(prompt, working_dir or None, timeout)
 
     registry.register(Tool(
         "claude_code_detect",
         "Detect Claude Code installation and version",
         {"type": "object", "properties": {}},
         PermissionLevel.READ_ONLY,
-        _detect_args
+        _detect
     ))
 
     registry.register(Tool(
@@ -164,6 +179,6 @@ def register_claude_code_tools(registry, permission_manager):
             },
             "required": ["prompt"]
         },
-        PermissionLevel.SENSITIVE,  # AI coding agent - requires approval
-        _execute_args
+        PermissionLevel.SENSITIVE,
+        _execute
     ))

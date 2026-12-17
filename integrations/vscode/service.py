@@ -3,7 +3,7 @@
 Provides VS Code detection and workspace/file operations.
 """
 
-import os, subprocess, tempfile, logging
+import os, subprocess, logging
 from dataclasses import dataclass
 from typing import Optional, Dict, Any
 
@@ -27,7 +27,7 @@ class VscodeService:
 
     def _detect_vscode(self) -> str:
         """Detect VS Code installation."""
-        # Check PATH
+        # Check PATH for 'code' command
         try:
             r = subprocess.run(['code', '--version'], capture_output=True, text=True, timeout=5)
             if r.returncode == 0:
@@ -38,14 +38,53 @@ class VscodeService:
 
         # Check common Windows locations
         common_paths = [
+            # User-specific installations
             os.path.expandvars(r"%LOCALAPPDATA%\Programs\Microsoft VS Code\bin\code.cmd"),
+            os.path.expandvars(r"%LOCALAPPDATA%\Programs\Microsoft VS Code\Code.exe"),
+            os.path.expandvars(r"%APPDATA%\Microsoft VS Code\bin\code.cmd"),
+            # System-wide installations
             os.path.expandvars(r"%PROGRAMFILES%\Microsoft VS Code\bin\code.cmd"),
+            os.path.expandvars(r"%PROGRAMFILES%\Microsoft VS Code\Code.exe"),
             os.path.expandvars(r"%PROGRAMFILES(X86)%\Microsoft VS Code\bin\code.cmd"),
+            os.path.expandvars(r"%PROGRAMFILES(X86)%\Microsoft VS Code\Code.exe"),
+            # Portable/custom installations (like E:\Microsoft VS Code)
+            r"E:\Microsoft VS Code\bin\code.cmd",
+            r"E:\Microsoft VS Code\Code.exe",
+            r"D:\Microsoft VS Code\bin\code.cmd",
+            r"D:\Microsoft VS Code\Code.exe",
         ]
         for p in common_paths:
             if os.path.exists(p):
                 logger.info(f"Detected VS Code: {p}")
                 return p
+
+        # Check if VS Code is installed via winget/scoop/chocolatey
+        try:
+            import winreg
+            for root in (winreg.HKEY_CURRENT_USER, winreg.HKEY_LOCAL_MACHINE):
+                try:
+                    with winreg.OpenKey(root, r"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall") as key:
+                        for i in range(winreg.QueryInfoKey(key)[0]):
+                            subkey_name = winreg.EnumKey(key, i)
+                            with winreg.OpenKey(key, subkey_name) as subkey:
+                                try:
+                                    display_name = winreg.QueryValueEx(subkey, "DisplayName")[0]
+                                    if "Visual Studio Code" in display_name:
+                                        install_location = winreg.QueryValueEx(subkey, "InstallLocation")[0]
+                                        code_cmd = os.path.join(install_location, "bin", "code.cmd")
+                                        code_exe = os.path.join(install_location, "Code.exe")
+                                        if os.path.exists(code_cmd):
+                                            logger.info(f"Detected VS Code via registry: {code_cmd}")
+                                            return code_cmd
+                                        if os.path.exists(code_exe):
+                                            logger.info(f"Detected VS Code via registry: {code_exe}")
+                                            return code_exe
+                                except Exception:
+                                    continue
+                except Exception:
+                    continue
+        except Exception:
+            pass
 
         return ""
 
@@ -125,7 +164,7 @@ class VscodeService:
         try:
             r = subprocess.run([self.config.executable, '--list-extensions'], capture_output=True, text=True, timeout=30)
             if r.returncode == 0:
-                extensions = r.stdout.strip().split('\n')
+                extensions = [e for e in r.stdout.strip().split('\n') if e]
                 return {"success": True, "extensions": extensions}
             return {"success": False, "error": r.stderr.strip()}
         except Exception as e:
@@ -185,29 +224,12 @@ def register_vscode_tools(registry, permission_manager):
             return {"success": False, "error": "extension_id required"}
         return service.install_extension(ext_id)
 
-    async def _detect_args(args):
-        return await _detect(args)
-
-    async def _open_workspace_args(args):
-        return await _open_workspace(args)
-
-    async def _open_file_args(args):
-        return await _open_file(args)
-
-    async def _list_extensions_args(args):
-        return await _list_extensions(args)
-
-    async def _install_extension_args(args):
-        return await _install_extension(args)
-
-    from pc_control.tool_registry import Tool, PermissionLevel
-
     registry.register(Tool(
         "vscode_detect",
         "Detect VS Code installation and version",
         {"type": "object", "properties": {}},
         PermissionLevel.READ_ONLY,
-        _detect_args
+        _detect
     ))
 
     registry.register(Tool(
@@ -222,7 +244,7 @@ def register_vscode_tools(registry, permission_manager):
             "required": ["path"]
         },
         PermissionLevel.LOW_RISK,
-        _open_workspace_args
+        _open_workspace
     ))
 
     registry.register(Tool(
@@ -238,7 +260,7 @@ def register_vscode_tools(registry, permission_manager):
             "required": ["path"]
         },
         PermissionLevel.READ_ONLY,
-        _open_file_args
+        _open_file
     ))
 
     registry.register(Tool(
@@ -246,7 +268,7 @@ def register_vscode_tools(registry, permission_manager):
         "List installed VS Code extensions",
         {"type": "object", "properties": {}},
         PermissionLevel.READ_ONLY,
-        _list_extensions_args
+        _list_extensions
     ))
 
     registry.register(Tool(
@@ -260,5 +282,5 @@ def register_vscode_tools(registry, permission_manager):
             "required": ["extension_id"]
         },
         PermissionLevel.LOW_RISK,
-        _install_extension_args
+        _install_extension
     ))
