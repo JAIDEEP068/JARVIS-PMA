@@ -1,5 +1,5 @@
 from .tool_registry import ToolRegistry, Tool, PermissionLevel
-from . import system_info, filesystem, terminal, app_manager, window_manager
+from . import system_info, filesystem, terminal, app_manager, window_manager, desktop_automation
 
 
 def build_registry(permission_manager=None):
@@ -23,4 +23,8 @@ def build_registry(permission_manager=None):
     reg.register(Tool("close_app", "Close a running application", {"type": "object", "properties": {"name": {"type": "string"}, "force": {"type": "boolean"}}, "required": ["name"]}, PermissionLevel.LOW_RISK, _close_app))
     reg.register(Tool("list_windows", "List visible windows", {"type": "object", "properties": {}}, PermissionLevel.READ_ONLY, lambda a: window_manager.list_windows()))
     reg.register(Tool("get_date_time", "Get current date and time", {"type": "object", "properties": {}}, PermissionLevel.READ_ONLY, lambda a: {"now": __import__("datetime").datetime.now().isoformat()}))
+    
+    # Register desktop automation tools
+    desktop_automation.register_desktop_tools(reg, reg.permission_manager)
+    
     return reg
