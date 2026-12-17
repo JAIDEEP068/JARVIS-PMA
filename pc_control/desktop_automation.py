@@ -325,22 +325,43 @@ class DesktopAutomation:
             logger.error(f"Failed to click control: {e}")
             return {"success": False, "error": str(e)}
 
-    async def enter_text(self, hwnd: int, text: str, automation_id: str = "", name: str = "", class_name: str = "", control_type: str = "Edit", clear_first: bool = True) -> Dict[str, Any]:
-        """Enter text into an edit control."""
+    async def enter_text(self, hwnd: int, text: str, automation_id: str = "", name: str = "", class_name: str = "", control_type: str = "", clear_first: bool = True) -> Dict[str, Any]:
+        """Enter text into an edit control. If control_type is empty, tries common text entry control types."""
         win = self._get_window(hwnd)
         if not win:
             return {"success": False, "error": f"Window {hwnd} not found"}
+        
+        # Control types to try in order for text entry
+        text_control_types = ["Document", "Edit"] if not control_type else [control_type]
+        # Known text entry class names (prioritize these)
+        text_classes = ["RichEditD2DPT", "RichEdit20W", "RichEdit20A", "Edit"]
         
         try:
             control = None
             if automation_id or name or class_name:
                 control = self._find_control(win, automation_id, name, class_name, control_type)
             else:
-                # Find by control_type using descendants
-                control = await self._find_control_by_type(win, control_type)
+                # Try to find the best text entry control
+                for ct in text_control_types:
+                    for c in win.descendants():
+                        try:
+                            ct_found = c.element_info.control_type
+                            cls = c.element_info.class_name
+                            if ct_found == ct:
+                                # Prefer known text entry classes
+                                if cls in text_classes:
+                                    control = c
+                                    break
+                                elif control is None:
+                                    # First match as fallback
+                                    control = c
+                        except Exception:
+                            continue
+                    if control:
+                        break
             
             if not control:
-                return {"success": False, "error": "Control not found matching criteria"}
+                return {"success": False, "error": "No suitable text entry control found"}
             
             win.set_focus()
             await asyncio.sleep(0.2)
