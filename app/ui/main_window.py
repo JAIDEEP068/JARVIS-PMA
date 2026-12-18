@@ -14,6 +14,8 @@ from security.credential_manager import CredentialManager
 from config.config_manager import ConfigManager
 from memory.database import Database, ConversationRepository
 from models.model_discovery import ModelDiscovery
+from agent.bridge import AgentBridge
+from agent.ui_panel import AgentPanel
 
 
 class Worker(QThread):
@@ -68,6 +70,14 @@ class MainWindow(QMainWindow):
         self.current_conv = None
         self.worker = None
 
+        # Agent bridge (Stage 7)
+        self.agent_bridge = AgentBridge(
+            provider=self.provider,
+            registry=self.chat_service.registry,
+            model="",
+            panel=None,
+        )
+
         central = QWidget()
         self.setCentralWidget(central)
         h = QHBoxLayout(central)
@@ -85,6 +95,8 @@ class MainWindow(QMainWindow):
         th.addWidget(self.model_selector)
         self.pc_toggle = QCheckBox("PC Control")
         th.addWidget(self.pc_toggle)
+        self.agent_toggle = QCheckBox("Agent Mode")
+        th.addWidget(self.agent_toggle)
         self.conn_label = QLabel("Disconnected")
         th.addWidget(self.conn_label)
         rv.addWidget(top)
@@ -93,6 +105,11 @@ class MainWindow(QMainWindow):
         self.status_indicator = QLabel("")
         rv.addWidget(self.status_indicator)
         rv.addWidget(self.chat_view, 1)
+
+        # Agent panel (Stage 7) - initially hidden
+        self.agent_panel = AgentPanel()
+        self.agent_panel.hide()
+        rv.addWidget(self.agent_panel)
 
         self.input_widget = InputWidget()
         rv.addWidget(self.input_widget)
@@ -112,6 +129,7 @@ class MainWindow(QMainWindow):
         self.sidebar.conv_list.setContextMenuPolicy(Qt.CustomContextMenu)
         self.sidebar.conv_list.customContextMenuRequested.connect(self.conv_context_menu)
         self.pc_toggle.toggled.connect(lambda v: (setattr(self.chat_service, 'pc_enabled', v), setattr(self.chat_service.registry.permission_manager, 'enabled', v)))
+        self.agent_toggle.toggled.connect(self._on_agent_toggled)
 
         self.refresh_connection()
         self.refresh_models()
@@ -177,6 +195,34 @@ class MainWindow(QMainWindow):
             return
         if self.current_conv is None:
             self.new_chat()
+
+        # Agent Mode (Stage 7)
+        if self.agent_toggle.isChecked():
+            self.agent_bridge.model = model
+            self.agent_bridge.panel = self.agent_panel
+            self.agent_panel.show()
+
+            def confirm_cb(tool_name, args):
+                reply = QMessageBox.question(
+                    self, "Agent Approval",
+                    f"Agent wants to execute '{tool_name}' with args: {args}\n\nApprove?",
+                    QMessageBox.Yes | QMessageBox.No,
+                )
+                return reply == QMessageBox.Yes
+
+            self.agent_bridge.start_autonomous(text, confirm_callback=confirm_cb)
+            self.chat_view.add_message(MessageWidget("user", text))
+            assistant_widget = MessageWidget("agent", "")
+            self.chat_view.add_message(assistant_widget)
+            self.status_indicator.setText("Agent executing...")
+            self.agent_toggle.setEnabled(False)
+
+            # Re-enable toggle when agent finishes
+            self.agent_bridge.worker.finished.connect(
+                lambda: (self.agent_toggle.setEnabled(True), self.status_indicator.setText(""))
+            )
+            return
+
         self.chat_view.add_message(MessageWidget("user", text))
         assistant_widget = MessageWidget("assistant", "")
         self.chat_view.add_message(assistant_widget)
@@ -189,6 +235,14 @@ class MainWindow(QMainWindow):
         self.worker.done.connect(lambda r: self._on_done(r, assistant_widget))
         self.worker.error.connect(lambda e: (self.status_indicator.setText(""), QMessageBox.critical(self, "Error", e)))
         self.worker.start()
+
+    def _on_agent_toggled(self, checked):
+        self.agent_panel.setVisible(checked)
+        if not checked:
+            self.status_indicator.setText("")
+        if checked:
+            self.agent_toggle.setEnabled(True)
+
 
     def _on_done(self, result, widget):
         if True:
@@ -250,4 +304,6 @@ class MainWindow(QMainWindow):
         self.db.close()
         if hasattr(self, 'mcp_manager') and self.mcp_manager:
             self.mcp_manager.stop_loop()
+        if hasattr(self, 'agent_bridge') and self.agent_bridge:
+            self.agent_bridge.cancel()
         super().closeEvent(event)
