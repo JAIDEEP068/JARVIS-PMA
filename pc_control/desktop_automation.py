@@ -1,4 +1,4 @@
-import time, asyncio, logging
+import time, asyncio, logging, ctypes
 from typing import Dict, Any, List, Optional
 from dataclasses import dataclass, field
 from enum import Enum
@@ -326,61 +326,236 @@ class DesktopAutomation:
             return {"success": False, "error": str(e)}
 
     async def enter_text(self, hwnd: int, text: str, automation_id: str = "", name: str = "", class_name: str = "", control_type: str = "", clear_first: bool = True) -> Dict[str, Any]:
-        """Enter text into an edit control. If control_type is empty, tries common text entry control types."""
+        """Enter text into an edit/document control. If control_type is empty,
+        auto-detects the best text-entry control (Document/RichEditD2DPT or Edit)."""
         win = self._get_window(hwnd)
         if not win:
             return {"success": False, "error": f"Window {hwnd} not found"}
-        
-        # Control types to try in order for text entry
-        text_control_types = ["Document", "Edit"] if not control_type else [control_type]
-        # Known text entry class names (prioritize these)
-        text_classes = ["RichEditD2DPT", "RichEdit20W", "RichEdit20A", "Edit"]
-        
+
+        # Known text-entry control types. Modern Notepad (Win11) exposes the
+        # document as "Document" / RichEditD2DPT; classic Notepad uses "Edit".
+        text_types = ("Document", "Edit") if not control_type else (control_type,)
+        text_classes = ("RichEditD2DPT", "RichEdit20W", "RichEdit20A", "Edit")
+
         try:
             control = None
             if automation_id or name or class_name:
                 control = self._find_control(win, automation_id, name, class_name, control_type)
-            else:
-                # Try to find the best text entry control
-                for ct in text_control_types:
+
+            if control is None and not (automation_id or name or class_name):
+                # Pass 1: prefer a Document/Edit control whose class is a known text-entry class
+                for c in win.descendants():
+                    try:
+                        ct = c.element_info.control_type
+                        cls = c.element_info.class_name
+                    except Exception:
+                        continue
+                    if ct in text_types and cls in text_classes:
+                        control = c
+                        break
+                # Pass 2: any Document/Edit control
+                if control is None:
                     for c in win.descendants():
                         try:
-                            ct_found = c.element_info.control_type
-                            cls = c.element_info.class_name
-                            if ct_found == ct:
-                                # Prefer known text entry classes
-                                if cls in text_classes:
-                                    control = c
-                                    break
-                                elif control is None:
-                                    # First match as fallback
-                                    control = c
+                            ct = c.element_info.control_type
                         except Exception:
                             continue
-                    if control:
-                        break
-            
-            if not control:
-                return {"success": False, "error": "No suitable text entry control found"}
-            
+                        if ct in text_types:
+                            control = c
+                            break
+
+            if control is None:
+                # Fallback: Win32 child-window enumeration + WM_SETTEXT/WM_GETTEXT
+                # (non-coordinate; only used when UIA cannot expose the control).
+                return self._win32_enter_text(hwnd, text, clear_first)
+
             win.set_focus()
-            await asyncio.sleep(0.2)
-            
-            if clear_first:
-                try:
-                    control.set_edit_text("")
-                except Exception:
-                    # Fallback: select all and delete
-                    control.type_keys("^a{DELETE}")
-                await asyncio.sleep(0.1)
-            
-            control.type_keys(text, with_spaces=True)
             await asyncio.sleep(0.3)
-            
-            return {"success": True, "message": f"Entered text into control"}
+            # Ensure the control itself has focus
+            try:
+                control.set_focus()
+            except Exception:
+                pass
+            await asyncio.sleep(0.2)
+
+            # Clear: prefer atomic set_edit_text("") over keystrokes
+            if clear_first:
+                await self._clear_control(control)
+
+            # Set: prefer atomic set_edit_text(text) over keystrokes
+            set_ok = await self._set_control_text(control, text)
+            if not set_ok:
+                # Fallback to keystrokes if atomic set didn't stick
+                try:
+                    control.type_keys(text, with_spaces=True)
+                    await asyncio.sleep(0.3)
+                except Exception as e:
+                    logger.error(f"type_keys fallback failed: {e}")
+
+            await asyncio.sleep(0.3)
+
+            # Read back and verify
+            readback = self._read_control_text(control)
+            return {
+                "success": True,
+                "message": "Entered text into control",
+                "readback": readback,
+                "expected": text,
+                "matched": (readback == text),
+            }
         except Exception as e:
             logger.error(f"Failed to enter text: {e}")
             return {"success": False, "error": str(e)}
+
+    async def _clear_control(self, control: pywinauto.WindowSpecification) -> bool:
+        """Clear a text control. Prefers atomic Win32 SetWindowTextW('') via the
+        control handle (reliable for Edit/RichEdit, non-coordinate), with a
+        type_keys fallback."""
+        # Win32 atomic clear (WM_SETTEXT "")
+        try:
+            hwnd = int(control.handle)
+            if hwnd:
+                self._win32_set_text(hwnd, "")
+                await asyncio.sleep(0.15)
+                if self._read_control_text(control) == "":
+                    return True
+        except Exception as e:
+            logger.warning(f"Win32 clear failed: {e}")
+        # UIA/other set_edit_text attempt
+        try:
+            control.set_edit_text("")
+            await asyncio.sleep(0.15)
+            if self._read_control_text(control) == "":
+                return True
+        except Exception:
+            pass
+        # Fallback: select all + delete
+        try:
+            control.type_keys("^a{DELETE}")
+            await asyncio.sleep(0.2)
+            return self._read_control_text(control) == ""
+        except Exception:
+            return False
+
+    async def _set_control_text(self, control: pywinauto.WindowSpecification, text: str) -> bool:
+        """Set text atomically. Prefers Win32 SetWindowTextW via the control handle,
+        then UIA set_edit_text; verifies the result stuck."""
+        # Win32 atomic set (WM_SETTEXT)
+        try:
+            hwnd = int(control.handle)
+            if hwnd:
+                self._win32_set_text(hwnd, text)
+                await asyncio.sleep(0.2)
+                if self._read_control_text(control) == text:
+                    return True
+        except Exception as e:
+            logger.warning(f"Win32 set failed: {e}")
+        # UIA set_edit_text attempt
+        try:
+            control.set_edit_text(text)
+            await asyncio.sleep(0.2)
+            if self._read_control_text(control) == text:
+                return True
+        except Exception:
+            pass
+        return False
+
+    _TEXT_CLASS_NAMES = ("RichEditD2DPT", "RichEdit20W", "RichEdit20A", "Edit", "RICHEDIT50W")
+
+    def _win32_find_text_control(self, hwnd: int):
+        """Enumerate Win32 child windows to find a text-entry control. Returns hwnd or 0."""
+        import win32gui
+        found = []
+
+        def _enum(child, _):
+            try:
+                cls = win32gui.GetClassName(child)
+                if cls in self._TEXT_CLASS_NAMES:
+                    found.append(child)
+            except Exception:
+                pass
+            return True
+
+        try:
+            win32gui.EnumChildWindows(hwnd, _enum, 0)
+        except Exception as e:
+            logger.warning(f"EnumChildWindows failed: {e}")
+        # Prefer RichEditD2DPT / RichEdit classes over plain Edit
+        for cls in ("RichEditD2DPT", "RichEdit20W", "RichEdit20A", "RICHEDIT50W"):
+            for h in found:
+                try:
+                    if win32gui.GetClassName(h) == cls:
+                        return h
+                except Exception:
+                    continue
+        return found[0] if found else 0
+
+    def _win32_set_text(self, hwnd: int, text: str) -> bool:
+        try:
+            import ctypes
+            user32 = ctypes.windll.user32
+            user32.SetWindowTextW(int(hwnd), text)
+            return True
+        except Exception as e:
+            logger.warning(f"SetWindowTextW failed: {e}")
+            return False
+
+    def _win32_get_text(self, hwnd: int) -> str:
+        """Read window text via ctypes GetWindowTextW (non-blocking, no SendMessage).
+        Avoids SendMessageW which can deadlock/crash on cross-thread RichEdit windows."""
+        try:
+            import ctypes
+            user32 = ctypes.windll.user32
+            hwnd = int(hwnd)
+            return user32.GetWindowTextW(hwnd) or ""
+        except Exception as e:
+            logger.warning(f"GetWindowTextW failed: {e}")
+            return ""
+
+    async def _win32_enter_text(self, hwnd: int, text: str, clear_first: bool = True) -> Dict[str, Any]:
+        """Win32 fallback: find the text control by class and set/read text."""
+        target = self._win32_find_text_control(hwnd)
+        if not target:
+            return {"success": False, "error": "Win32 fallback: no text-entry child control found"}
+        if clear_first:
+            self._win32_set_text(target, "")
+        ok = self._win32_set_text(target, text)
+        readback = self._win32_get_text(target)
+        return {
+            "success": ok,
+            "message": "Entered text via Win32 fallback",
+            "readback": readback,
+            "expected": text,
+            "matched": (readback == text),
+            "control_hwnd": target,
+        }
+
+    def _read_control_text(self, control: pywinauto.WindowSpecification) -> str:
+        """Read the current text from a text-entry control, trying UIA then Win32."""
+        # 1) UIA window_text (often returns document text for RichEdit/Document)
+        try:
+            val = control.window_text()
+            if val:
+                return val
+        except Exception:
+            pass
+        # 2) UIA Value pattern via element_info
+        try:
+            val = control.element_info.value
+            if val:
+                return str(val)
+        except Exception:
+            pass
+        # 3) Win32 WM_GETTEXT via ctypes (works for classic Edit and RichEdit)
+        try:
+            hwnd = int(control.handle)
+            if hwnd:
+                text = self._win32_get_text(hwnd)
+                if text:
+                    return text
+        except Exception:
+            pass
+        return ""
 
     async def _find_control_by_type(self, win: pywinauto.WindowSpecification, control_type: str) -> Optional[pywinauto.WindowSpecification]:
         """Find a control by control_type using descendants."""
@@ -546,7 +721,7 @@ async def desktop_enter_text(args: Dict[str, Any]) -> Dict[str, Any]:
         args.get("automation_id", ""),
         args.get("name", ""),
         args.get("class_name", ""),
-        args.get("control_type", "Edit"),
+        args.get("control_type", ""),  # empty => auto-detect Document/Edit
         args.get("clear_first", True)
     )
 

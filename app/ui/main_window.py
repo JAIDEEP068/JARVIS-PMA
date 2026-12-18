@@ -196,21 +196,16 @@ class MainWindow(QMainWindow):
         if self.current_conv is None:
             self.new_chat()
 
-        # Agent Mode (Stage 7)
+        # Agent Mode (Stage 7). Approvals for SENSITIVE/DESTRUCTIVE tools
+        # are delivered through the AgentPanel's ApprovalManager flow
+        # (explicit user Approve/Reject). The orchestrator never
+        # auto-approves in production; allow_auto_approval defaults False.
         if self.agent_toggle.isChecked():
             self.agent_bridge.model = model
             self.agent_bridge.panel = self.agent_panel
             self.agent_panel.show()
 
-            def confirm_cb(tool_name, args):
-                reply = QMessageBox.question(
-                    self, "Agent Approval",
-                    f"Agent wants to execute '{tool_name}' with args: {args}\n\nApprove?",
-                    QMessageBox.Yes | QMessageBox.No,
-                )
-                return reply == QMessageBox.Yes
-
-            self.agent_bridge.start_autonomous(text, confirm_callback=confirm_cb)
+            self.agent_bridge.start_autonomous(text)
             self.chat_view.add_message(MessageWidget("user", text))
             assistant_widget = MessageWidget("agent", "")
             self.chat_view.add_message(assistant_widget)

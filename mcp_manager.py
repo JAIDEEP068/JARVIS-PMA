@@ -49,6 +49,16 @@ class MCPManager:
     def loop(self):
         return self._loop
 
+    def run_sync(self, coro, timeout: float = 30.0):
+        """Run an awaitable on the EXISTING dedicated MCP loop from a synchronous
+        (e.g., Qt GUI) thread and return its result. Uses the manager's own loop;
+        does not create a second event loop. Suitable for calling the public async
+        methods (connect/disconnect/list_tools/call_tool) from non-async code."""
+        if self._loop is None:
+            raise RuntimeError("MCP event loop is not running")
+        cf = asyncio.run_coroutine_threadsafe(coro, self._loop)
+        return cf.result(timeout=timeout)
+
     # ------------------------------------------------------------------
     # Public async API — safe to call from any event loop.
     # Each method submits its work to the dedicated MCP loop and awaits

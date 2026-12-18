@@ -2,7 +2,7 @@ from PySide6.QtWidgets import (QDialog, QVBoxLayout, QLineEdit, QSpinBox, QCheck
                                QHBoxLayout, QListWidget, QListWidgetItem, QTextEdit, QFormLayout, QComboBox,
                                QDialogButtonBox, QMessageBox)
 from PySide6.QtCore import Qt
-import os, sys, asyncio
+import os, sys
 
 
 class AddMcpServerDialog(QDialog):
@@ -136,8 +136,7 @@ class SettingsDialog(QDialog):
             return
         if self.mcp.is_connected(name):
             try:
-                future = asyncio.run_coroutine_threadsafe(self.mcp.disconnect(name), self.mcp.loop)
-                future.result(timeout=20)
+                self.mcp.run_sync(self.mcp.disconnect(name), timeout=20)
             except Exception as e:
                 QMessageBox.warning(self, "MCP", f"Disconnect error: {e}")
         if name in self.mcp.servers:
@@ -150,8 +149,7 @@ class SettingsDialog(QDialog):
         if not name or not self.mcp:
             return
         try:
-            future = asyncio.run_coroutine_threadsafe(self.mcp.connect(name), self.mcp.loop)
-            future.result(timeout=20)
+            self.mcp.run_sync(self.mcp.connect(name), timeout=20)
         except Exception as e:
             QMessageBox.warning(self, "MCP", f"Connect error: {e}")
         self.refresh_servers()
@@ -161,8 +159,7 @@ class SettingsDialog(QDialog):
         if not name or not self.mcp:
             return
         try:
-            future = asyncio.run_coroutine_threadsafe(self.mcp.disconnect(name), self.mcp.loop)
-            future.result(timeout=20)
+            self.mcp.run_sync(self.mcp.disconnect(name), timeout=20)
         except Exception as e:
             QMessageBox.warning(self, "MCP", f"Disconnect error: {e}")
         self.refresh_servers()

@@ -244,6 +244,7 @@ async def test_approval_rejection():
         provider=provider,
         model="mock-model",
         registry=registry,
+        allow_auto_approval=True,  # explicit test-only auto-decision
     )
 
     # Reject all approvals

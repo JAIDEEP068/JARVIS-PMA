@@ -153,10 +153,18 @@ class ApprovalManager:
         if not tool:
             return {"success": False, "error": f"Unknown tool: {tool_name}"}
 
-        # PermissionManager is the single authority
-        if not self.permission_manager.is_allowed(tool.permission, tool_name, args):
-            # Check if we can get immediate confirmation
-            cb = confirm_callback or self.confirm_callback
+        cb = confirm_callback or self.confirm_callback
+
+        # PermissionManager is the single authority. If it allows, execute directly.
+        if self.permission_manager.is_allowed(tool.permission, tool_name, args):
+            import asyncio
+            return asyncio.run(registry.execute_async(tool_name, args, confirm=None))
+
+        # Not allowed by PermissionManager. For SENSITIVE/DESTRUCTIVE we require
+        # explicit human confirmation. We NEVER mutate permission state to force
+        # execution; instead we pass the user's decision through PermissionManager's
+        # own confirm hook so the manager remains the authority for this call.
+        if tool.permission in (PermissionLevel.SENSITIVE, PermissionLevel.DESTRUCTIVE):
             if cb:
                 try:
                     allowed = bool(cb(tool_name, args))
@@ -164,39 +172,28 @@ class ApprovalManager:
                     logger.error("Confirm callback error: %s", e)
                     allowed = False
                 if allowed:
-                    # Temporarily enable for this call
-                    was_enabled = self.permission_manager.enabled
-                    was_readonly = self.permission_manager.read_only
-                    self.permission_manager.enabled = True
-                    self.permission_manager.read_only = False
-                    try:
-                        import asyncio
-                        result = asyncio.run(
-                            registry.execute_async(tool_name, args, confirm=None)
-                        )
-                    finally:
-                        self.permission_manager.enabled = was_enabled
-                        self.permission_manager.read_only = was_readonly
-                    return result
-                else:
-                    return {"success": False, "error": "Permission denied by user"}
-            else:
-                # No callback - create pending approval request for UI
-                req_id = self.request_approval(
-                    tool_name=tool_name,
-                    args=args,
-                    permission_level=tool.permission,
-                    reason=f"Agent requests to execute {tool_name}",
-                )
-                return {
-                    "success": False,
-                    "error": "Approval required",
-                    "approval_required": True,
-                    "approval_request_id": req_id,
-                    "tool_name": tool_name,
-                    "args": args,
-                }
+                    # Execute using the user's decision as the confirm callback.
+                    # No permission state is mutated; PermissionManager still gates.
+                    import asyncio
+                    return asyncio.run(
+                        registry.execute_async(tool_name, args, confirm=lambda _n, _a, _d=allowed: _d)
+                    )
+                return {"success": False, "error": "Permission denied by user"}
+            # No callback: create a pending approval request for the UI.
+            req_id = self.request_approval(
+                tool_name=tool_name,
+                args=args,
+                permission_level=tool.permission,
+                reason=f"Agent requests to execute {tool_name}",
+            )
+            return {
+                "success": False,
+                "error": "Approval required",
+                "approval_required": True,
+                "approval_request_id": req_id,
+                "tool_name": tool_name,
+                "args": args,
+            }
 
-        # Permission granted - execute directly
-        import asyncio
-        return asyncio.run(registry.execute_async(tool_name, args, confirm=None))
+        # Other non-allowed permission levels: deny without a callback.
+        return {"success": False, "error": "Permission denied"}

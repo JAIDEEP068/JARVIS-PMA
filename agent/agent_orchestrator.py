@@ -35,6 +35,8 @@ class AgentOrchestrator:
         persistence: Optional[AgentPersistence] = None,
         max_steps: int = 20,
         max_retries: int = 3,
+        allow_auto_approval: bool = False,
+        approval_timeout: float = 300.0,
     ):
         self.provider = provider
         self.model = model
@@ -49,6 +51,12 @@ class AgentOrchestrator:
 
         self.max_steps = max_steps
         self.max_retries = max_retries
+        # Automatic approval is OFF by default. It is available ONLY when a
+        # test harness explicitly enables it (allow_auto_approval=True).
+        # Production code paths must leave this False so SENSITIVE/DESTRUCTIVE
+        # actions always require explicit human approval via the UI.
+        self.allow_auto_approval = allow_auto_approval
+        self.approval_timeout = approval_timeout
 
         self._current_task: Optional[Task] = None
         self._status: AgentStatus = AgentStatus.IDLE
@@ -181,16 +189,25 @@ class AgentOrchestrator:
             step.tool_name = tool_name
             step.tool_args = tool_args
 
+            # Execution confirm callback (default: passthrough). For
+            # SENSITIVE/DESTRUCTIVE it is replaced below with a callback that
+            # reflects the agent-level approval decision.
+            exec_confirm = confirm_callback
+
             # ── PERMISSION CHECK ──
             tool = self.registry.get(tool_name)
             perm_level = tool.permission if tool else PermissionLevel.READ_ONLY
 
             if perm_level in (PermissionLevel.SENSITIVE, PermissionLevel.DESTRUCTIVE):
-                # Auto-decide via confirm_callback if provided (for programmatic/testing use)
-                if confirm_callback:
-                    approved = confirm_callback(tool_name, tool_args)
+                # Approval decision. Automatic approval is ONLY available when a
+                # test harness explicitly enabled it (allow_auto_approval=True).
+                # In production (default) we never auto-approve: we always route
+                # through the ApprovalManager and wait for an explicit human
+                # decision via the UI. Missing/unresponsive approval is rejected,
+                # never implied as approved.
+                if self.allow_auto_approval and confirm_callback:
+                    approved = bool(confirm_callback(tool_name, tool_args))
                 else:
-                    # Request approval
                     self._status = AgentStatus.WAITING_APPROVAL
                     if self.on_status_change:
                         self.on_status_change(self._status)
@@ -202,7 +219,7 @@ class AgentOrchestrator:
                         reason=f"Step {step.id}: {step.description}",
                     )
 
-                    # Notify UI of pending approval
+                    # Deliver the request to the UI (panel / callback).
                     if self.on_approval_request:
                         self.on_approval_request({
                             "request_id": req_id,
@@ -212,8 +229,8 @@ class AgentOrchestrator:
                             "permission_level": perm_level.value,
                         })
 
-                    # Wait for user decision (with timeout)
-                    approved = await self._wait_for_approval(req_id, timeout=300)
+                    # Wait for the explicit human decision (rejected on timeout).
+                    approved = await self._wait_for_approval(req_id, timeout=self.approval_timeout)
 
                 self._status = AgentStatus.EXECUTING
                 if self.on_status_change:
@@ -226,9 +243,18 @@ class AgentOrchestrator:
                     steps_executed += 1
                     continue
 
+                # Execution confirm callback reflects the agent-level decision.
+                # For SENSITIVE/DESTRUCTIVE the user (or explicit test mode) already
+                # approved, so we feed that decision into PermissionManager's
+                # confirm hook instead of bypassing the permission system.
+                if self.allow_auto_approval:
+                    exec_confirm = confirm_callback
+                else:
+                    exec_confirm = (lambda _name, _args, _ok=approved: _ok)
+
             # ── EXECUTE ──
             result = await self._execute_step_with_retries(
-                step, tool_schemas, confirm_callback
+                step, tool_schemas, exec_confirm
             )
 
             # ── OBSERVE & VERIFY ──
@@ -360,9 +386,15 @@ class AgentOrchestrator:
         )
         return result
 
-    async def _wait_for_approval(self, request_id: str, timeout: float = 300) -> bool:
-        """Wait for user approval decision on a request."""
+    async def _wait_for_approval(self, request_id: str, timeout: Optional[float] = None) -> bool:
+        """Wait for user approval decision on a request.
+
+        Uses self.approval_timeout by default. Returns True only on an
+        explicit APPROVED decision; rejected/expired/timeout all return False.
+        """
         import asyncio
+        if timeout is None:
+            timeout = self.approval_timeout
         start = time.time()
         while time.time() - start < timeout:
             if self._cancel_event.is_set():
@@ -371,7 +403,7 @@ class AgentOrchestrator:
             if req and req.status != ApprovalStatus.PENDING:
                 return req.status == ApprovalStatus.APPROVED
             await asyncio.sleep(0.5)
-        # Timeout - treat as rejected
+        # Timeout - treat as rejected (never implies approval)
         req = self.approval.get_request(request_id)
         if req and req.status == ApprovalStatus.PENDING:
             req.status = ApprovalStatus.EXPIRED
@@ -392,7 +424,6 @@ class AgentOrchestrator:
 
         # File evidence
         if "file_path" in result:
-            from agent.observation_engine import ObservationEngine
             evidence["file"] = ObservationEngine.gather_file_evidence(result["file_path"])
 
         # Command evidence
